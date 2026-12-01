@@ -404,7 +404,7 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.1}
   <h2 class="ask">Who is playing?</h2>
   <div class="players" id="players-list"></div>
   <p class="note">Grown-ups can change the names in Settings.</p>
-  <p class="note" style="opacity:.6;font-size:.8rem">Version: Nov 30 · Spelling 3 · Vocab 4</p>
+  <p class="note" style="opacity:.6;font-size:.8rem">Version: Dec 1 · Spelling 4 · Vocab 4</p>
 </section>
 
 <section class="screen" id="s-home" hidden>
@@ -671,7 +671,21 @@ const BLOCKS=[
   ['high','🪁','My kite flies very ___ in the sky.']],
   story:{title:'The Night Flight',
    text:'It was a dark [night]. We were on a [flight] to see Grandma. I looked out the window and saw a [bright] star. "Wow, what a beautiful [sight]!" I said. We were very [high] in the sky. Suddenly the plane shook and I got a [fright]! My seatbelt was very [tight], so I was safe. My brother and I did not [fight]; we held hands. Then the pilot turned on the [light] and said, "Everything is all [right]!"',
-   qs:[['When was the trip? It was a dark…','night'],['How did they travel?','flight'],['What did the plane do that gave me a big…?','fright'],['How was my seatbelt?','tight'],['What did the pilot turn on?','light']]}}
+   qs:[['When was the trip? It was a dark…','night'],['How did they travel?','flight'],['What did the plane do that gave me a big…?','fright'],['How was my seatbelt?','tight'],['What did the pilot turn on?','light']]}},
+ {id:'p2s4',name:'Spelling 4',period:2,words:[
+  ['camp','🏕️','We sleep in a tent when we go to ___.'],
+  ['stamp','✉️','Put a ___ on the letter before you mail it.'],
+  ['snack','🍌','I eat a banana for a ___ at recess.'],
+  ['bill','💵','I have a 50-peso ___ in my piggy bank.'],
+  ['miss','😢','I ___ my dog when I am at school.'],
+  ['sick','🤒','I have a fever, so I am ___ and stay home.'],
+  ['lift','🏋️','He can ___ the heavy box with both hands.'],
+  ['bug','🐞','A little ___ is crawling on the leaf.'],
+  ['luck','🍀','Good ___ on your test!'],
+  ['mug','☕','Grandma drinks hot chocolate from a big ___.']],
+  story:{title:'The Camping Trip',
+   text:'Last weekend we went to [camp] in the forest. Mom packed a [snack] of bananas and cookies. Dad poured hot cocoa in my favorite [mug]. A little [bug] landed on my nose and I laughed! My brother tried to [lift] a big log, but it was too heavy. Then I found a four-leaf clover. "That means good [luck]!" said Dad. At night I felt a little [sick] and I started to [miss] my bed. In town, Dad paid with a 100-peso [bill], and we sent Grandma a postcard with a pretty [stamp].',
+   qs:[['Where did we go last weekend? We went to…','camp'],['What did Mom pack to eat?','snack'],['What did Dad pour the hot cocoa in?','mug'],['What landed on my nose?','bug'],['A four-leaf clover means good…','luck']]}}
 ];
 BLOCKS.forEach(b=>b.track='spell');
 
@@ -706,7 +720,8 @@ const SCEN={bully:['A big kid takes other kids\' lunch and pushes them every day
  'inner core':['It is in the very center. It is hot, hard and SOLID. It is the…','The deepest layer, a hot solid ball, is the…']};
 const NOTE={bully:'bully = a PERSON who hurts or scares others.','pick on':'pick on = an ACTION: to bully or laugh at someone.',shame:'shame = you feel bad about something YOU did.',uneasy:'uneasy = worried; something feels wrong.',shy:'shy = nervous in front of people.',glare:'glare = to look at someone with ANGRY eyes.',relief:'relief = the good feeling when a problem ends.',tough:'tough = brave and strong.',crust:'crust = the FIRST layer, our home.',mantle:'mantle = the SECOND layer, thick and very hot.','outer core':'outer core = the LIQUID layer, like lava.','inner core':'inner core = the CENTER, hot and SOLID.',Earth:'Earth = the planet where we live.'};
 /* ---------- MEANINGS of the spelling words (simple English), for the "Meanings" level at the start of each block ---------- */
-const SPELL_DEFS={backpack:'A bag you carry on your back.',homework:'School work you do at home.',starfish:'A sea animal shaped like a star.',bedroom:'The room where you sleep.',fireworks:'Bright lights that explode in the sky at a party.',raindrops:'Small drops of water that fall from the sky.',sunlite:'The light that comes from the sun.',toothbrush:'A small brush to clean your teeth.',birthday:'The day you were born. You have a party!',rainbow:'Colored arch in the sky after the rain.',
+const SPELL_DEFS={camp:'To sleep outside in a tent.',stamp:'A small sticker you put on a letter to mail it.',snack:'A little food you eat between meals.',bill:'Paper money. Also: the paper that says how much to pay.',miss:'To feel sad because someone is not with you.',sick:'Not healthy; ill.',lift:'To pick something up.',bug:'A small insect.',luck:'Good things that happen by chance.',mug:'A big cup with a handle.',
+backpack:'A bag you carry on your back.',homework:'School work you do at home.',starfish:'A sea animal shaped like a star.',bedroom:'The room where you sleep.',fireworks:'Bright lights that explode in the sky at a party.',raindrops:'Small drops of water that fall from the sky.',sunlite:'The light that comes from the sun.',toothbrush:'A small brush to clean your teeth.',birthday:'The day you were born. You have a party!',rainbow:'Colored arch in the sky after the rain.',
 airplane:'A machine with wings that flies in the sky.',baseball:'A game with a bat and a small ball.',goldfish:'A small orange fish that lives in a bowl.',mailbox:'A box where letters arrive.',moonlight:'The light that comes from the moon.',crosswalk:'Lines on the street where people cross.',rowboat:'A small boat you move with oars.',snowstorm:'A storm with a lot of snow and wind.',spaceship:'A vehicle that travels to space.',wheelchair:'A chair with wheels for people who cannot walk.',
 coin:'A round piece of metal money.',join:'To come together with others.',point:'To show something with your finger.',soil:'The dirt where plants grow.',boil:'To heat water until it bubbles.',oil:'A thick liquid for cooking or for cars.',boy:'A child who is not a girl.',toy:'Something children play with.',joy:'A feeling of great happiness.',enjoy:'To like doing something a lot.',royal:'Of a king or a queen.',
 happy:'Feeling good and glad.',funny:'Something that makes you laugh.',sunny:'With a lot of sun.',baby:'A very young child.',lady:'A polite word for a woman.',candy:'A sweet food.',city:'A big town with many people.',pony:'A small horse.',story:'Words that tell what happened.',very:'A lot; more than usual.',silly:'Funny and not serious.',lucky:'When good things happen to you by chance.',

@@ -1121,9 +1121,11 @@ const PERIOD_NAME = {1:"1st Period", 2:"2nd Period"};
 const curPer = () => S.period===1 || S.period===2 ? S.period : 2;
 const periodTabs = () => `<div class="row" role="tablist">${[1,2].map(n => `<button class="btn small ${curPer()===n?"":"white"}" role="tab" data-act="period" data-p="${n}" aria-pressed="${curPer()===n}" aria-selected="${curPer()===n}">${PERIOD_NAME[n]}</button>`).join("")}</div>`;
 const eraBefore = i => ERAS.find(x => x.id===ERAS[i].after) || prevMain(i);
-const eraOpen = (p,i) => i===0 || prog(p, eraBefore(i).id).boss >= 7;
-const levelOpen = (p,i,l) => eraOpen(p,i) && (l===0 || (prog(p, ERAS[i].id).l[l-1]||0) >= 1);
-const bossOpen = (p,i) => eraOpen(p,i) && ((prog(p, ERAS[i].id).l[ERAS[i].bossAfter ?? ERAS[i].levels.length-1]||0) >= 1 || prog(p, ERAS[i].id).boss > 0);
+/* 2nd-period topics are what they study now: always open, every level and the quiz, no unlocking needed */
+const freeEra = i => (ERAS[i].period||1)===2;
+const eraOpen = (p,i) => i===0 || freeEra(i) || prog(p, eraBefore(i).id).boss >= 7;
+const levelOpen = (p,i,l) => eraOpen(p,i) && (l===0 || freeEra(i) || (prog(p, ERAS[i].id).l[l-1]||0) >= 1);
+const bossOpen = (p,i) => eraOpen(p,i) && (freeEra(i) || (prog(p, ERAS[i].id).l[ERAS[i].bossAfter ?? ERAS[i].levels.length-1]||0) >= 1 || prog(p, ERAS[i].id).boss > 0);
 
 /* ---------------- House Cup (private family use) ----------------
    correct answer: +10 to your house · each mistake: +20 (double) to one rival house, taking turns */

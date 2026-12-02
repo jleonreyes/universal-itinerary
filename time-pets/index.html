@@ -1191,7 +1191,8 @@ function homeHTML(){
   const cards = S.players.map(p => `<button class="pcard" data-act="pick" data-id="${p.id}"><span class="pw">${petSVG(p,"idle")}</span><span><h3>${esc(p.name)}</h3><span class="sub">${esc(petTitle(p))}</span><br><span class="sub">${p.xp} time crystals</span></span></button>`).join("");
   return `<div class="row" style="justify-content:space-between"><div class="brand"><img class="appicon" src="${ICON}" alt="Time Pets app icon"><div><div class="logo">Time <span>Pets</span></div><div class="tag">Grammar adventures through time</div></div></div><button class="btn small white" data-act="grown">Grown-ups</button></div>
   <h2 style="font-size:26px">Who is playing?</h2><div class="players">${cards}</div>
-  <div><button class="btn white" data-act="newp">+ New player</button></div>`;
+  <div><button class="btn white" data-act="newp">+ New player</button></div>
+  <div class="muted" style="font-size:13px;opacity:.6">Version: Dec 2 · Treasure Island always open</div>`;
 }
 const PET_NAMES = ["Kiwi","Coco","Peanut","Sunny","Pip","Nugget","Maple","Bean"];
 function newpHTML(){

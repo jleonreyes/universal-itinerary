@@ -404,7 +404,7 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.1}
   <h2 class="ask">Who is playing?</h2>
   <div class="players" id="players-list"></div>
   <p class="note">Grown-ups can change the names in Settings.</p>
-  <p class="note" style="opacity:.6;font-size:.8rem">Version: Dec 1 · Spelling 4 · Vocab 4</p>
+  <p class="note" style="opacity:.6;font-size:.8rem">Version: Dec 3 · All levels open</p>
 </section>
 
 <section class="screen" id="s-home" hidden>
@@ -996,7 +996,8 @@ function getLevels(track=mapTrack,per=getPeriod()){
   L.forEach((l,i)=>l.title=l.kind==='final'?`Level ${i+1} · Boss`:l.kind==='mix'?`Level ${i+1} · Mix`:l.kind==='meet'?`Level ${i+1} · Meanings 💡`:l.kind==='sounds'?`Level ${i+1} · Sounds 🔤`:l.kind==='dict'?`Level ${i+1} · Dictation 📝`:`Level ${i+1}`);
   return L;
 }
-const isOpen=(i,L)=>{const lv=me().levels;return i===0||(lv[L[i-1].id]||0)>0||L.slice(i).some(l=>(lv[l.id]||0)>0)};
+/* every level on the Spelling and Vocabulary maps is open, so any block can be studied right away */
+const isOpen=(i,L)=>true;
 function renderMap(){
   const L=getLevels(),p=me();
   $('#map-title').textContent=TRACK_NAME[mapTrack]+' Map';

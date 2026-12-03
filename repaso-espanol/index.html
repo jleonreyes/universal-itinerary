@@ -215,6 +215,9 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,6vw,40px);lin
 .dict input{font:800 30px var(--display);text-align:center;width:min(100%,380px);padding:10px 12px;border:3px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}
 .dict input.bad{border-color:var(--bad);background:var(--bad-soft)}
 .dict input.ok{border-color:var(--ok);background:var(--ok-soft)}
+.tk{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;width:100%}
+.tk label{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;color:var(--muted)}
+.tk input{width:min(100%,230px)!important;font-size:26px!important}
 .dict .show{font-family:var(--display);font-weight:800;font-size:28px;color:var(--ok)}
 
 .note{background:var(--surface);border:2px solid var(--sun);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;font-weight:700}
@@ -383,6 +386,13 @@ const AH = (big, a, why, o) => { const up = big.startsWith('_'); const opts = up
 const VI = (conj, inf, w, why, o) => ({ p:'¿Cuál es el verbo en infinitivo?', big:conj, a:inf, w, why: why || `«${conj}» → ${inf}. Piensa «voy a ${inf}».`, ojo:o, cls:'small' });
 const VT = (s, a, o) => ({ s, a, ojo:o, why:`«${a}» es el verbo: es la acción de la oración.` });
 const VC = (w, b, o) => ({ t:w, b, ojo:o, why:`${w} termina en ${['-ar','-er','-ir'][b]}.${w === 'dormir' ? ' ¡dormir también es -ir!' : ''}` });
+/* ===== 2.º periodo · cuaderno 1 y 3 dic: tiempos del verbo y verbos terminados en -cer y -cir ===== */
+const RULE_TIEMPOS = '<b>Los tiempos del verbo</b> nos indican si la acción sucede en el <b>presente</b>, en el <b>pasado</b> o en el <b>futuro</b>.<br>1. <b>Presente:</b> se utiliza para acciones que suceden <b>ahora</b>. Ejemplo: Mi hermano <b>juega</b> fútbol.<br>2. <b>Pasado:</b> se utiliza para acciones que <b>ya sucedieron</b>. Ejemplo: Ayer <b>visitamos</b> a mis abuelos.<br>3. <b>Futuro:</b> se utiliza para acciones que <b>sucederán</b>. Ejemplo: Laura <b>cantará</b> en el festival.<br>Pistas: <b>ayer</b> → pasado · <b>hoy, ahora</b> → presente · <b>mañana</b> → futuro.<br>¡Ojo! El pasado y el futuro con <b>yo</b> llevan acento: jugu<b>é</b>, jugar<b>é</b>. Y correr lleva <b>rr</b>: correr<b>é</b>.';
+const RULE_CER = 'Los verbos que terminan en <b>-cer</b> y <b>-cir</b> se escriben con <b>C</b>.<br><b>-cer:</b> hacer, crecer, nacer, obedecer, ofrecer, enriquecer, florecer, envejecer, convencer, padecer.<br><b>-cir:</b> decir, bendecir, traducir, contradecir, reproducir, esparcir.<br>Excepciones: <b>ser, toser, coser</b> (con aguja).<br>¡Ojo al decir «yo»! Muchos cambian a <b>zc</b>: obede<b>zc</b>o, cre<b>zc</b>o, na<b>zc</b>o, ofre<b>zc</b>o, tradu<b>zc</b>o. Otros cambian a <b>z</b>: espar<b>z</b>o, conven<b>z</b>o. (Y hacer → hago, decir → digo.)';
+const TP = (big, a, why, o) => ({ p:'¿En qué tiempo está el verbo?', big, a, w:['Presente','Pasado','Futuro'].filter(x => x !== a), why, ojo:o, long:1 });
+const TF = (pres, pas, fut, o, why) => ({ p:'Transforma el verbo (con yo):', big:pres, f:[['Pasado', pas], ['Futuro', fut]], ojo:o, why: why || `${pres} → ${pas} (pasado) → ${fut} (futuro).` });
+const CT = (s, t, a, why, o) => ({ s, a, p:`Cambia la oración a ${t.toUpperCase()}:`, same:`La instrucción pide cambiar la oración a ${t.toUpperCase()}: todavía está igual.`, why: why || `En ${t}: ${a}`, ojo:o });
+const CZ = (inf, a, w, o) => ({ p:'¿Cómo se dice con «yo»?', big:`yo … (${inf})`, a, w, ojo:o, why:`${inf} → yo ${a}.`, cls:'small' });
 const CR = (s, a, why, o) => ({ s, a, why, ojo:o });
 const ES = (w, hint, o) => ({ w, hint, ojo:o });
 const SNAME = ['monosílaba','bisílaba','trisílaba','polisílaba'];
@@ -655,11 +665,11 @@ const ACTS = [
    rule:'Escucha con atención. Piensa: ¿es un lugar (ahí), algo que existe (hay) o un grito (ay)? Fíjate en la H, la B/V, la C/S y los acentos (ahí, había, también).',
    items:[['ahí','Mi mochila está ahí.',1],['hay','Hay tres libros.',1],['ay','¡Ay! Me duele la cabeza.',1],['a veces','A veces voy al cine.',1],['entonces','Entonces sí vamos a jugar.'],['gente','Hay mucha gente hoy.'],
      ['escoger','Hay que escoger una pareja.',1],['buscar','Hay que buscar un tesoro.',1],['volver','Quiero volver a jugar.'],['haber','Mañana va a haber una fiesta.',1],['había','Había un perro en la calle.',1],
-     ['iba','Iba a ir al cine.'],['hacer','Voy a hacer manualidades.'],['ahora','Ahora voy a hacer la tarea.'],['también','A ella también le gusta viajar.',1],['siempre','Siempre hago la tarea.'],['porque','No vino porque estaba enferma.'],
-     ['obedecer','Hay que obedecer a la maestra.',1]].map(([w, s, o]) => ({w, s, ojo:o}))},
+     ['iba','Iba a ir al cine.'],['hacer','Voy a hacer manualidades.',1],['ahora','Ahora voy a hacer la tarea.'],['también','A ella también le gusta viajar.',1],['siempre','Siempre hago la tarea.'],['porque','No vino porque estaba enferma.'],
+     ['obedecer','Hay que obedecer a la maestra.',1],['trabajar','Ahora tengo que trabajar.',1]].map(([w, s, o]) => ({w, s, ojo:o}))},
   {g:'orto4', id:'ahioracexam', type:'escribe', title:'2. Escribe oraciones con palabras del dictado', src:'Como en el examen: oraciones con las palabras del dictado', rule:RULE_AHI + '<br>' + RULE_FREC + '<br>Una oración empieza con <b>mayúscula</b> y termina con <b>punto</b>.',
    items:[ES('ahí','Lleva acento. Es un lugar.',1), ES('hay','Algo que existe.',1), ES('también','Lleva acento.',1), ES('había','Lleva H, B y acento.',1), ES('a veces','',1), ES('escoger','',1),
-     ES('buscar','',1), ES('siempre'), ES('porque'), ES('entonces'), ES('ahora'), ES('volver'), ES('iba'), ES('gente')]},
+     ES('buscar','',1), ES('hacer','Con H y con C.',1), ES('siempre'), ES('porque'), ES('entonces'), ES('ahora'), ES('volver'), ES('iba'), ES('gente')]},
   {g:'orto4', id:'ahicorrige', type:'corrige', title:'3. Corrige las oraciones', src:'Como en el examen: corrige las siguientes oraciones', rule:RULE_AHI + '<br>' + RULE_FREC + '<br>Revisa: <b>mayúscula</b> al inicio, <b>acentos</b>, letras y el <b>punto</b> final.',
    items:[CR('hoy que buscar un tesoro.','Hay que buscar un tesoro.','«Hay que…» (no «hoy que»). Hay con mayúscula al inicio.',1),
      CR('quiero bolver a jugar.','Quiero volver a jugar.','Quiero con mayúscula y volver con V.'),
@@ -671,7 +681,11 @@ const ACTS = [
      CR('mi mochila esta ay.','Mi mochila está ahí.','está lleva acento y ahí (un lugar) va con H y acento.',1),
      CR('en el salon ahí 25 niños.','En el salón hay 25 niños.','salón con acento; hay porque los niños existen.',1),
      CR('hay me duele la cabeza.','¡Ay! Me duele la cabeza.','¡Ay! es un grito de dolor: sin H y con signos ¡!',1),
-     CR('ahi hay mucha gente.','Ahí hay mucha gente.','Ahí (lugar) con mayúscula y acento; hay (existe).')]},
+     CR('ahi hay mucha gente.','Ahí hay mucha gente.','Ahí (lugar) con mayúscula y acento; hay (existe).'),
+     CR('adí habtía mucha gente.','Ahí había mucha gente.','Ahí (lugar) con H y acento; había con H, B y acento.',1),
+     CR('ahora tengo que trabagar.','Ahora tengo que trabajar.','Ahora con mayúscula; trabajar va con J: tra-ba-jar.',1),
+     CR('yo tambien voy al parque.','Yo también voy al parque.','Yo con mayúscula y también con acento.',1),
+     CR('voy a hader la tarea.','Voy a hacer la tarea.','hacer va con C: ha-cer.',1)]},
   {g:'orto4', id:'ahihayay', type:'elige', title:'¿Ahí, hay o ¡ay!?', src:'Ortografía: ahí, hay y ¡ay!', rule:RULE_AHI,
    items:[AH('Mi mochila está _.','ahí','¿Dónde está? → ahí, un lugar.',1), AH('_ tres libros.','Hay','Los libros existen → hay.',1), AH('_ Me lastimé.','¡Ay!','Es un grito de dolor → ¡ay!',1),
      AH('_ Me duele la cabeza.','¡Ay!','Dolor → ¡ay!',1), AH('En el salón _ 25 niños.','hay','Los niños existen → hay.',1), AH('_ mucha gente hoy.','Hay','La gente existe → hay.'),
@@ -685,7 +699,7 @@ const ACTS = [
    items:[Q('¿Cuál está bien escrita?','a veces',['a vecer','aveces','a veses'],'a veces: separado y con C.',1), Q('¿Cuál está bien escrita?','escoger',['excoger','escojer','escoguer'],'es-co-ger: con S y con G.',1),
      Q('¿Cuál está bien escrita?','buscar',['bucar','buzcar','vuscar'],'bus-car: empieza con bus-, va con B.',1), Q('¿Cuál está bien escrita?','había',['hadía','abía','habia'],'ha-bí-a: H, B y acento.',1),
      Q('¿Cuál está bien escrita?','también',['tambien','tamvién','tanbién'],'también: M antes de B y acento en la é.',1), Q('¿Cuál está bien escrita?','iba',['iva','hiba'],'iba: con B y sin H.'),
-     Q('¿Cuál está bien escrita?','hacer',['aser','haser','hacér'],'hacer: con H y con C.'), Q('¿Cuál está bien escrita?','ahora',['aora','ahorá','haora'],'a-ho-ra: la H va en medio.'),
+     Q('¿Cuál está bien escrita?','hacer',['hader','haser','aser'],'ha-cer: con H y con C (no «hader»).',1), Q('¿Cuál está bien escrita?','ahora',['aora','ahorá','haora'],'a-ho-ra: la H va en medio.'),
      Q('¿Cuál está bien escrita?','siempre',['simpre','siempré','ciempre'],'siem-pre: M antes de P.'), Q('¿Cuál está bien escrita?','porque',['porke','por que','porqué'],'«No vine porque…» va junto y sin acento.'),
      Q('¿Cuál está bien escrita?','entonces',['entonses','entoces','entónces'],'en-ton-ces: con C.'), Q('¿Cuál está bien escrita?','volver',['bolver','volber','bolber'],'volver: V al inicio y V en medio.'),
      Q('¿Cuál está bien escrita?','gente',['jente','guente','gentes'],'gente: con G (ge suena como j).'),
@@ -694,6 +708,33 @@ const ACTS = [
      MS('Mañana va a _ una fiesta.','haber',['a ver','aber'],'«va a haber» = va a existir: haber, con H y B.',1), MS('_ un perro en la calle.','Había',['Hadía','Abía'],'Había: con H, B y acento.',1)]},
 
   /* ---------- 2.º periodo · El verbo (cuaderno 24 nov) ---------- */
+  {g:'verbo', id:'tiempoque', type:'elige', title:'¿En qué tiempo está?', src:'Identifica los verbos y escribe en qué tiempo', rule:RULE_TIEMPOS,
+   items:[TP('Laura cantará en el festival.','Futuro','cantará: sucederá después → futuro.',1), TP('Mi hermano juega fútbol.','Presente','juega: sucede ahora → presente.',1),
+     TP('Ayer visitamos a mis abuelos.','Pasado','visitamos + ayer → pasado.',1), TP('Mañana estudiaré para el examen.','Futuro','estudiaré + mañana → futuro.',1),
+     TP('Las niñas dibujan.','Presente','dibujan: sucede ahora → presente.',1), TP('El perro corrió por el jardín.','Pasado','corrió: ya sucedió → pasado.',1),
+     TP('Yo como una manzana.','Presente','como: ahora → presente.'), TP('Mi papá trabajará en casa.','Futuro','trabajará → futuro.'), TP('María cantó una canción.','Pasado','cantó → pasado.'),
+     TP('Pedro comerá una manzana.','Futuro','comerá → futuro.'), TP('Las niñas juegan en el patio.','Presente','juegan → presente.'), TP('Ayer bailé en la fiesta.','Pasado','bailé + ayer → pasado.'),
+     TP('Mañana iremos al cine.','Futuro','iremos + mañana → futuro.'), TP('Mi abuela prepara una sopa.','Presente','prepara → presente.'), TP('Escribí una carta a mi tía.','Pasado','escribí → pasado.'),
+     TP('Nosotras nadaremos en la alberca.','Futuro','nadaremos → futuro.'), TP('El bebé duerme en su cuna.','Presente','duerme → presente.'), TP('Los niños corrieron en el recreo.','Pasado','corrieron → pasado.')]},
+  {g:'verbo', id:'tiempoverbo', type:'toca', title:'Subraya el verbo', src:'Identifica y subraya con rojo los verbos', rule:RULE_TIEMPOS, inst:'Toca el VERBO de la oración.',
+   items:[VT('Laura cantará en el festival.','cantará',1), VT('Mi hermano juega fútbol.','juega',1), VT('Ayer visitamos a mis abuelos.','visitamos',1), VT('Mañana estudiaré para el examen.','estudiaré',1),
+     VT('Las niñas dibujan en el salón.','dibujan',1), VT('El perro corrió por el jardín.','corrió',1), VT('Mañana iremos al cine.','iremos'), VT('Ayer bailé en la fiesta.','bailé'), VT('Mi papá trabajará en casa.','trabajará')]},
+  {g:'verbo', id:'tiempotabla', type:'teclea', title:'Transforma los verbos', src:'Presente → pasado → futuro', rule:RULE_TIEMPOS,
+   items:[TF('juego','jugué','jugaré',1,'juego → jugué (lleva u y acento) → jugaré.'), TF('estudio','estudié','estudiaré',1), TF('bailo','bailé','bailaré',1), TF('escribo','escribí','escribiré',1),
+     TF('corro','corrí','correré',1,'corro → corrí → correré: ¡con RR, como correr!'), TF('como','comí','comeré'), TF('canto','canté','cantaré'), TF('vivo','viví','viviré'), TF('salto','salté','saltaré'),
+     TF('bebo','bebí','beberé'), TF('dibujo','dibujé','dibujaré'), TF('nado','nadé','nadaré'), TF('subo','subí','subiré'), TF('trabajo','trabajé','trabajaré',0,'trabajo → trabajé → trabajaré: con J.'), TF('leo','leí','leeré')]},
+  {g:'verbo', id:'tiempocambia', type:'corrige', title:'Cambia el tiempo de las oraciones', src:'Cambia el tiempo de las oraciones', rule:RULE_TIEMPOS + '<br>Solo cambia el <b>verbo</b>: lo demás se queda igual.', inst:'Lee a qué tiempo hay que cambiarla y reescribe la oración. Solo cambia el verbo.',
+   items:[CT('María canta una canción.','pasado','María cantó una canción.','',1), CT('Pedro comió una manzana.','futuro','Pedro comerá una manzana.','',1),
+     CT('Las niñas jugarán en el patio.','presente','Las niñas juegan en el patio.','',1), CT('Mi papá trabaja en casa.','futuro','Mi papá trabajará en casa.','',1),
+     CT('Yo juego en el parque.','futuro','Yo jugaré en el parque.'), CT('Ana bailó en la fiesta.','presente','Ana baila en la fiesta.'), CT('Nosotros comemos pizza.','pasado','Nosotros comimos pizza.'),
+     CT('Mi mamá cocina pasta.','futuro','Mi mamá cocinará pasta.'), CT('El perro corre en el jardín.','pasado','El perro corrió en el jardín.'), CT('Yo escribiré una carta.','presente','Yo escribo una carta.'),
+     CT('Laura cantará en el festival.','pasado','Laura cantó en el festival.'), CT('Yo estudio para el examen.','pasado','Yo estudié para el examen.')]},
+  {g:'verbo', id:'tiemporegla', type:'elige', title:'Los tiempos del verbo', src:'Presente, pasado y futuro', rule:RULE_TIEMPOS,
+   items:[Q('Los tiempos del verbo nos indican si la acción sucede en el…','presente, pasado o futuro',['principio, medio o final','singular o plural'],'Presente, pasado o futuro.'),
+     Q('El presente se usa para acciones que…','suceden ahora',['ya sucedieron','sucederán'],'Presente = ahora.'), Q('El pasado se usa para acciones que…','ya sucedieron',['suceden ahora','sucederán'],'Pasado = ya pasó.'),
+     Q('El futuro se usa para acciones que…','sucederán',['ya sucedieron','suceden ahora'],'Futuro = todavía no pasa.'),
+     Q('«Ayer» nos da la pista de…','pasado',['presente','futuro'],'Ayer → pasado.'), Q('«Mañana» nos da la pista de…','futuro',['pasado','presente'],'Mañana → futuro.'),
+     Q('¿Cuál está bien escrita?','correré',['coreré','corereé','correre'],'correré: con RR y acento al final.',1), Q('¿Cuál está bien escrita?','jugué',['jugé','juge','jugue'],'jugué: con U y acento.',1)]},
   {g:'verbo', id:'verbotoca', type:'toca', title:'Encuentra el verbo', src:'Copia las oraciones y subraya los verbos', rule:RULE_VERBO, inst:'Toca el VERBO de la oración: la palabra que dice la acción.',
    items:[VT('El pájaro vuela por el cielo.','vuela',1), VT('Mi hermana dibuja una flor.','dibuja',1), VT('Los niños juegan en el recreo.','juegan',1), VT('Mi abuela prepara una sopa.','prepara',1),
      VT('El bebé duerme en su cuna.','duerme',1), VT('María corre en el parque.','corre'), VT('Mi papá lee el periódico.','lee'), VT('Las niñas cantan en el coro.','cantan'),
@@ -719,6 +760,40 @@ const ACTS = [
      Q('¿Cuál de estas palabras es un verbo?','dibuja',['flor','hermana','roja'],'dibuja es una acción.'),
      Q('¿Cuál está en infinitivo?','correr',['corremos','corrió','corre'],'correr termina en -er y no dice quién ni cuándo.'),
      Q('«dormir» termina en…','-ir',['-er','-ar'],'dor-MIR: -ir.',1), Q('«jugar» termina en…','-ar',['-er','-ir'],'ju-GAR: -ar.')]},
+  /* ---------- 2.º periodo · Ortografía: verbos terminados en -cer y -cir (cuaderno 3 dic) ---------- */
+  {g:'orto5', id:'dictado5', type:'dict', title:'1. Dictado', src:'Verbos terminados en -cer y -cir', n:12,
+   rule:'Escucha con atención. Todos estos verbos terminan en -cer o -cir: van con C. Fíjate también en la H de hacer, la B de obedecer y la N de bendecir.',
+   items:[['hacer','Yo voy a hacer un proyecto.',1],['crecer','Las plantas van a crecer mucho.'],['nacer','Mi primo va a nacer en enero.'],['obedecer','Hay que obedecer a la primera.',1],
+     ['ofrecer','Quiero ofrecer ayuda a mi amiga.'],['enriquecer','Leer ayuda a enriquecer las ideas.'],['florecer','Las flores van a florecer en primavera.',1],['envejecer','Yo no quiero envejecer.',1],
+     ['convencer','Tengo que convencer a mi papá.'],['padecer','Mi perro no debe padecer frío.'],['decir','Hay que decir la verdad.'],['bendecir','Yo voy a bendecir la mesa.',1],
+     ['traducir','Voy a traducir una canción.'],['contradecir','No hay que contradecir a la maestra.'],['reproducir','Voy a reproducir el video.'],['esparcir','Voy a esparcir la comida de los pájaros.',1]].map(([w, s, o]) => ({w, s, ojo:o}))},
+  {g:'orto5', id:'ceroracexam', type:'escribe', title:'2. Escribe oraciones con los verbos', src:'Como en el cuaderno: oraciones con verbos -cer y -cir', rule:RULE_CER + '<br>Una oración empieza con <b>mayúscula</b> y termina con <b>punto</b>.',
+   items:[ES('bendecir','Lleva N antes de la D.',1), ES('florecer','',1), ES('esparcir','',1), ES('hacer','Con H y con C.',1), ES('obedecer','Con B y con C.',1), ES('envejecer','Con J y con C.',1),
+     ES('crecer'), ES('nacer'), ES('decir'), ES('traducir'), ES('ofrecer'), ES('convencer')]},
+  {g:'orto5', id:'cercorrige', type:'corrige', title:'3. Corrige las oraciones', src:'Corrige las siguientes oraciones', rule:RULE_CER + '<br>Revisa: <b>mayúscula</b> al inicio, letras y el <b>punto</b> final.',
+   items:[CR('yo voy a hecer un proyecto.','Yo voy a hacer un proyecto.','Yo con mayúscula y hacer con A: ha-cer.',1), CR('hay que obeceder a la primera.','Hay que obedecer a la primera.','o-be-de-cer: primero la D y luego la C.',1),
+     CR('yo voy a bedecir la mesa.','Yo voy a bendecir la mesa.','ben-de-cir: lleva N.',1), CR('yo esparco la comida de los pájaros.','Yo esparzo la comida de los pájaros.','esparcir con yo → esparzo, con Z (como convenzo).',1),
+     CR('yo obedesco a la primera.','Yo obedezco a la primera.','obedecer con yo → obedezco, con ZC.',1), CR('yo no quiero envejeser.','Yo no quiero envejecer.','envejecer termina en -cer: con C.',1),
+     CR('las flores floresen.','Las flores florecen.','Las con mayúscula; florecen con C.',1), CR('las plantas van a creser.','Las plantas van a crecer.','crecer: con C las dos veces.'),
+     CR('hay que desir la verdad.','Hay que decir la verdad.','decir termina en -cir: con C.'), CR('voy a tradusir una canción.','Voy a traducir una canción.','traducir termina en -cir: con C.')]},
+  {g:'orto5', id:'cerletra', type:'elige', title:'¿Cómo se escribe?', src:'Ortografía: verbos terminados en -cer y -cir', rule:RULE_CER,
+   items:[Q('¿Cuál está bien escrita?','hacer',['hecer','haser','acer'],'ha-cer: con H, A y C.',1), Q('¿Cuál está bien escrita?','obedecer',['obeceder','obedeser','ovedecer'],'o-be-de-cer.',1),
+     Q('¿Cuál está bien escrita?','bendecir',['bedecir','bendesir','vendecir'],'ben-de-cir: con B, N y C.',1), Q('¿Cuál está bien escrita?','esparcir',['esparsir','esparzir','expancir'],'es-par-cir: -cir con C.',1),
+     Q('¿Cuál está bien escrita?','envejecer',['envegecer','envejeser','embejecer'],'en-ve-je-cer: J y C.',1), Q('¿Cuál está bien escrita?','florecer',['floreser','florezer'],'flo-re-cer: -cer con C.'),
+     Q('¿Cuál está bien escrita?','crecer',['creser','crezer'],'cre-cer: con C.'), Q('¿Cuál está bien escrita?','nacer',['naser','nazer'],'na-cer: con C.'),
+     Q('¿Cuál está bien escrita?','ofrecer',['ofreser','ofrezer'],'o-fre-cer: con C.'), Q('¿Cuál está bien escrita?','convencer',['convenser','combencer'],'con-ven-cer: con V y C.'),
+     Q('¿Cuál está bien escrita?','padecer',['padeser','padezer'],'pa-de-cer: con C.'), Q('¿Cuál está bien escrita?','enriquecer',['enriqueser','enrriquecer'],'en-ri-que-cer: una R y C.'),
+     Q('¿Cuál está bien escrita?','decir',['desir','dezir'],'de-cir: con C.'), Q('¿Cuál está bien escrita?','traducir',['tradusir','traduzir'],'tra-du-cir: con C.'),
+     Q('¿Cuál está bien escrita?','reproducir',['reprodusir','reproduzir'],'re-pro-du-cir: con C.'), Q('¿Cuál está bien escrita?','contradecir',['contradesir','contradezir'],'con-tra-de-cir: con C.'),
+     Q('¿Cuál de estos verbos NO se escribe con C?','toser',['crecer','nacer','decir'],'toser es una excepción: va con S (como ser y coser).')]},
+  {g:'orto5', id:'cerclas', type:'clas', title:'-cer o -cir', src:'Verbos terminados en -cer y -cir', buckets:['-cer','-cir'], rule:RULE_CER,
+   items:['hacer','crecer','nacer','obedecer','ofrecer','enriquecer','florecer','envejecer','convencer','padecer'].map(w => ({t:w, b:0, why:`${w} termina en -cer.`, ojo:['obedecer','hacer'].includes(w) ? 1 : 0}))
+     .concat(['decir','bendecir','traducir','contradecir','reproducir','esparcir'].map(w => ({t:w, b:1, why:`${w} termina en -cir.`, ojo:['bendecir','esparcir'].includes(w) ? 1 : 0})))},
+  {g:'orto5', id:'ceryo', type:'elige', title:'Yo obedezco, yo esparzo', src:'Los verbos -cer y -cir con «yo»', rule:RULE_CER,
+   items:[CZ('obedecer','obedezco',['obedesco','obedeco','obedecco'],1), CZ('esparcir','esparzo',['esparco','esparso','esparzco'],1), CZ('crecer','crezco',['cresco','creco']), CZ('nacer','nazco',['nasco','naco']),
+     CZ('ofrecer','ofrezco',['ofresco','ofreco']), CZ('florecer','florezco',['floresco','floreco']), CZ('envejecer','envejezco',['envejesco','envejeco']), CZ('traducir','traduzco',['tradusco','traduco']),
+     CZ('reproducir','reproduzco',['reprodusco','reproduco']), CZ('convencer','convenzo',['convenco','convenso','convenzco']), CZ('padecer','padezco',['padesco','padeco']),
+     CZ('hacer','hago',['hazco','haco']), CZ('decir','digo',['dezco','deco'])]},
   {g:'art', id:'artclas', type:'clas', title:'Escribe en la caja que corresponda', src:'Los artículos', buckets:['Determinado (definido)','Indeterminado (indefinido)'], rule:RULE_ART,
    items:['el','la','los','las','lo'].map(a => AR(a, 0)).concat(['un','una','unos','unas'].map(a => AR(a, 1)),
      [['la maestra',0],['unos colores',1],['el libro',0],['unos pingüinos',1],['el sol',0],['un niño',1],['la puerta',0],['una jirafa',1],['las joyas',0],['unas jarras',1],['los jugos',0],['un jardín',1]].map(([t, b]) => AR(t, b)))},
@@ -821,7 +896,8 @@ const GROUPS = [
   {g:'orto2', p:2, x:'👑 ¡Reina de la G!', h:'Ortografía: la G', d:'G suave y G fuerte, gue y gui, y la regla clave. Y un dictado.'},
   {g:'orto3', p:2, x:'👑 ¡Reina de la J!', h:'Ortografía: la J', d:'Las palabras con J del cuaderno, sus oraciones y un dictado.'},
   {g:'orto4', p:2, x:'👑 ¡Reina de ahí, hay y ¡ay!!', h:'Ortografía: ahí, hay, ¡ay! y palabras frecuentes', d:'Ahí, hay y ¡ay!, a ver y haber, y las palabras de uso frecuente del cuaderno. Y un dictado.'},
-  {g:'verbo', p:2, x:'🏆 ¡Campeona de los Verbos!', h:'El verbo', d:'Qué es el verbo, encontrarlo en la oración, el infinitivo y las terminaciones -ar, -er, -ir.'},
+  {g:'orto5', p:2, x:'👑 ¡Reina de los verbos -cer y -cir!', h:'Ortografía: verbos terminados en -cer y -cir', d:'Hacer, obedecer, bendecir, esparcir… se escriben con C. Y cómo se dicen con «yo»: obedezco, esparzo. Y un dictado.'},
+  {g:'verbo', p:2, x:'🏆 ¡Campeona de los Verbos!', h:'El verbo y sus tiempos', d:'Qué es el verbo, el infinitivo, -ar/-er/-ir, y los tiempos: presente, pasado y futuro.'},
   {g:'art', p:2, x:'🏆 ¡Campeona de los Artículos!', h:'Los artículos', d:'Determinados (el, la, lo, los, las) e indeterminados (un, una, unos, unas).'},
   {g:'escr', p:2, x:'✍️ ¡Escritora de examen!', h:'✍️ Escritura: sigue TODA la instrucción', d:'Título, número de oraciones, banco de palabras y tu propia experiencia, como en el examen.'}
 ];
@@ -844,6 +920,7 @@ const INST = {
   circ:'Lee el texto. Elige el color y toca las palabras. Cuando termines, toca «Revisar».',
   marca:'Lee la instrucción con atención y haz exactamente lo que pide.',
   redacta:'Lee TODA la instrucción. Escribe, revisa la lista y entrega.',
+  teclea:'Escribe en cada casilla y toca «Revisar». Fíjate en los acentos.',
   tabla:'Completa la fila de la tabla: elige una opción en cada columna y toca «Revisar».'
 };
 
@@ -1307,9 +1384,30 @@ const RENDER = {
       else { b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 600); wrongQ(q, b); }
     };
   },
+  /* Escribe las formas que faltan (tabla del cuaderno: presente → pasado → futuro) */
+  teclea(q, it) {
+    $('#area').innerHTML = `<div class="dict"><div class="qp">${esc(it.p)}</div><div class="qcard"><div class="word">${esc(it.big)}</div></div>
+      <div class="tk">${it.f.map((f, k) => `<label>${esc(f[0])}<input id="tk${k}" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"></label>`).join('')}</div>
+      <div class="actions"><button class="btn" type="button" id="ck">Revisar ✓</button></div><div id="sh"></div></div>`;
+    const ins = it.f.map((f, k) => $('#tk' + k)); let tries = 0;
+    const norm = x => x.normalize('NFC').trim().toLowerCase().replace(/\s+/g, ' ');
+    const bare = x => norm(x).normalize('NFD').replace(/[̀-ͯ]/g, '');
+    ins.forEach((x, k) => x.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); (ins[k + 1] || $('#ck')).focus?.(); if (!ins[k + 1]) $('#ck').click(); } }));
+    $('#ck').onclick = () => {
+      if (cur.over) return;
+      if (ins.some(x => !norm(x.value))) { fb('bad', 'Falta escribir en alguna casilla.'); return; }
+      const bad = it.f.map((f, k) => norm(ins[k].value) !== norm(f[1]));
+      ins.forEach((x, k) => { x.classList.toggle('ok', !bad[k]); x.classList.toggle('bad', bad[k]); });
+      if (!bad.includes(true)) { ins.forEach(x => x.blur()); rightQ(q, it.why, 1); return; }
+      tries++; wrongQ(q, ...ins.filter((x, k) => bad[k]));
+      const accentOnly = it.f.every((f, k) => !bad[k] || bare(ins[k].value) === bare(f[1]));
+      fb('bad', accentOnly ? '¡Casi! Revisa el acento (´).' : 'Casi. Revisa las letras de la casilla en rojo.');
+      if (tries >= 2) $('#sh').innerHTML = `<div class="hint">Se escribe:</div><div class="show">${it.f.filter((f, k) => bad[k]).map(f => esc(f[1])).join(' · ')}</div><div class="hint">Escríbelo tú para seguir.</div>`;
+    };
+  },
   /* Corrige la oración (como en el examen: se vuelve a escribir bien) */
   corrige(q, it) {
-    $('#area').innerHTML = `<div class="wr"><div class="qp">Corrige la oración:</div><div class="qcard"><div class="bad-s">${esc(it.s)}</div></div>
+    $('#area').innerHTML = `<div class="wr"><div class="qp">${esc(it.p || 'Corrige la oración:')}</div><div class="qcard"><div class="bad-s">${esc(it.s)}</div></div>
       <textarea id="in" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Escribe la oración corregida">${esc(it.s)}</textarea>
       <div class="actions"><button class="btn" type="button" id="ck">Revisar ✓</button></div><div id="sh"></div></div>`;
     const inp = $('#in'); let tries = 0;
@@ -1319,7 +1417,7 @@ const RENDER = {
       if (cur.over) return;
       const v = N(inp.value);
       if (v === N(it.a)) { inp.classList.add('ok'); inp.blur(); rightQ(q, it.why, 1); return; }
-      if (v === N(it.s)) { instrErr(q, 'La instrucción pide CORREGIR la oración: todavía está igual.', inp); return; }
+      if (v === N(it.s)) { instrErr(q, it.same || 'La instrucción pide CORREGIR la oración: todavía está igual.', inp); return; }
       tries++; inp.classList.add('bad'); setTimeout(() => inp.classList.remove('bad'), 700); wrongQ(q, inp);
       const A = W(it.a), B = W(v), bad = A.filter((w, j) => B[j] !== w).length;
       if (tries < 3) fb('bad', bad === 1 ? 'Casi. Te falta corregir 1 palabra.' : `Casi. Revisa ${bad || 'algunas'} palabras: mayúsculas, acentos, letras y el punto.`);
